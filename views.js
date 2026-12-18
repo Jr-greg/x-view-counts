@@ -72,7 +72,7 @@
     try {
       const u = new URL(url, location.href);
       return [location.origin, 'https://api.x.com', 'https://api.twitter.com'].includes(u.origin) &&
-        /\/graphql\/[^/]+\/(Home\w*Timeline|UserTweets\w*|TweetDetail|TweetResultByRestId|ListLatestTweetsTimeline|SearchTimeline)$/.test(u.pathname);
+        /\/graphql\/[^/]+\/(Home\w*Timeline|UserTweets\w*|User(?:Originals|Replies|Media|Highlights|Articles)Timeline|TweetDetail|TweetResultByRestId|ListLatestTweetsTimeline|SearchTimeline)$/.test(u.pathname);
     } catch { return false; }
   }
   const send = XMLHttpRequest.prototype.send;
@@ -94,11 +94,34 @@
     return result;
   };
 
+  // Direct profile loads can render the first page before any timeline request.
+  // Read only tweet-shaped props matching this exact status, never a quoted ID.
+  function profileCount(props, id, depth = 0) {
+    if (!props || typeof props !== 'object' || depth > 5) return;
+    if ((props.rest_id ?? props.id_str ?? props.legacy?.id_str ?? props.id) === id) {
+      const n = views(props) ?? views(props.legacy);
+      if (n != null) return n;
+    }
+    for (const field of ['tweet', 'tweetResult', 'tweet_results', 'result', 'content',
+      'data', 'item', 'itemContent', 'entry', 'post', 'retweeted_status_result']) {
+      if (!props[field]) continue;
+      const n = profileCount(props[field], id, depth + 1);
+      if (n != null) return n;
+    }
+  }
+
   function componentCount(article, id) {
     const key = Object.keys(article).find(k => k.startsWith('__reactFiber$'));
     let node = article[key];
     for (let i = 0; node && i < 45; i++, node = node.return) {
       const p = node.memoizedProps;
+      if (location.pathname !== '/home') {
+        const n = profileCount(p, id);
+        if (n != null) {
+          remember(id, n);
+          return n;
+        }
+      }
       for (const t of [p?.tweet, p?.content?.tweet, p?.tweet?.retweeted_status]) {
         if ((t?.id_str ?? t?.rest_id) === id && views(t) != null) return views(t);
       }
