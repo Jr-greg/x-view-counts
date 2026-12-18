@@ -1,6 +1,13 @@
 (() => {
   'use strict';
   const counts = new Map();
+  // Only expose loading stages, never tweet IDs or response contents.
+  let stage = 'ready';
+  function report(value) {
+    stage = value;
+    if (document.documentElement) document.documentElement.dataset.xViews112 = stage;
+  }
+  document.addEventListener('DOMContentLoaded', () => report(stage), { once: true });
   const number = new Intl.NumberFormat('zh-CN');
   const compact = new Intl.NumberFormat('zh-CN', {
     notation: 'compact', maximumFractionDigits: 1
@@ -58,12 +65,13 @@
         if (child && typeof child === 'object') stack.push(child);
       }
     }
+    report(counts.size ? 'counts' : 'no-counts');
     schedule();
   }
   function timeline(url) {
     try {
       const u = new URL(url, location.href);
-      return u.origin === location.origin &&
+      return [location.origin, 'https://api.x.com', 'https://api.twitter.com'].includes(u.origin) &&
         /\/graphql\/[^/]+\/(Home\w*Timeline|UserTweets\w*|TweetDetail|TweetResultByRestId|ListLatestTweetsTimeline|SearchTimeline)$/.test(u.pathname);
     } catch { return false; }
   }
