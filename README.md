@@ -1,3 +1,5 @@
+<p align="center"><strong>简体中文</strong> · <a href="README.en.md">English</a></p>
+
 ![X View Counts · 把浏览量放回 X 首页](docs/hero-luffy.gif)
 
 <p align="center">刷 X 时，喜欢右边就能看到浏览量。鼠标停在数字上，查看完整次数。</p>
@@ -5,7 +7,7 @@
 <p align="center">
   <a href="https://github.com/Jr-greg/x-view-counts/releases/latest/download/X-Views.zip"><img src="docs/download.png" width="280" alt="下载 Chrome 插件（ZIP）"></a>
   <br>
-  适用于电脑端 Chrome · 免费 · <a href="https://github.com/Jr-greg/x-view-counts/releases/latest">备用下载</a>
+  电脑端 Chrome 114+ · 免费 · <a href="https://github.com/Jr-greg/x-view-counts/releases/latest">备用下载</a>
 </p>
 
 ## 第一次安装
@@ -17,6 +19,8 @@
 3. 点**加载已解压的扩展程序**，选择解压后含有 `manifest.json` 的文件夹。
 
 刷新 [X 首页](https://x.com/home)，看喜欢右边的紫色柱状图。以后自动显示，不用手动启动。
+
+**中英文自动切换** · 同一个安装包，跟随 X 界面语言显示 `5.8万` 或 `58.2K`。悬停查看 `58,216`，点击数字展开作者链接。
 
 <details>
 <summary>没看到数字？</summary>

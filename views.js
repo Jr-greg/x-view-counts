@@ -8,10 +8,10 @@
     if (document.documentElement) document.documentElement.dataset.xViews112 = stage;
   }
   document.addEventListener('DOMContentLoaded', () => report(stage), { once: true });
-  const number = new Intl.NumberFormat('zh-CN');
-  const compact = new Intl.NumberFormat('zh-CN', {
+  const number = new Intl.NumberFormat('en-US');
+  const compact = ['en-US', 'zh-CN'].map(locale => new Intl.NumberFormat(locale, {
     notation: 'compact', maximumFractionDigits: 1
-  });
+  }));
   const marker = '[data-x-home-views]';
   const svgNS = 'http://www.w3.org/2000/svg';
   function darkBackdrop(el) {
@@ -45,9 +45,7 @@
     author.href = 'https://x.com/0xluffy_eth';
     author.target = '_blank';
     author.rel = 'noopener noreferrer';
-    author.textContent = '作者 路飞 ↗';
     author.hidden = true;
-    author.setAttribute('aria-label', '查看插件作者路飞的 X 主页');
     tip.append(document.createElement('span'), author);
     badge.append(metric, tip);
     let timer, pinned = false;
@@ -242,18 +240,23 @@
       old?.remove();
       return;
     }
-    const title = `${number.format(count)} 次浏览`;
+    const zh = /^zh\b/i.test(document.documentElement.lang || navigator.language);
+    const title = `${number.format(count)} ${zh ? '次浏览' : count === 1 ? 'view' : 'views'}`;
     const badge = old ?? createBadge();
     const metric = badge.firstElementChild;
     if (metric.getAttribute('aria-label') !== title) {
       badge.lastElementChild.firstElementChild.textContent = number.format(count);
       metric.setAttribute('aria-label', title);
-      metric.lastElementChild.textContent = count < 10000 ? String(count) : compact.format(count);
+      metric.lastElementChild.textContent = count < (zh ? 10000 : 1000)
+        ? String(count) : compact[Number(zh)].format(count);
+      const author = badge.lastElementChild.lastElementChild;
+      author.textContent = zh ? '作者 路飞 ↗' : 'By Luffy ↗';
+      author.setAttribute('aria-label', zh ? '查看插件作者路飞的 X 主页' : 'View Luffy’s profile on X');
     }
     if (slot.nextElementSibling !== badge) slot.after(badge);
   }
   new MutationObserver(schedule).observe(document, {
-    subtree: true, childList: true, attributes: true, attributeFilter: ['href']
+    subtree: true, childList: true, attributes: true, attributeFilter: ['href', 'lang']
   });
   schedule();
 })();

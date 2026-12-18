@@ -1,0 +1,4 @@
+{
+  "extensionName": {"message": "X 首页浏览量"},
+  "extensionDescription": {"message": "在推文下方的喜欢图标右侧显示浏览量，悬停查看完整数字。仅使用 X 页面已加载的数据。"}
+}
