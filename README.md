@@ -32,3 +32,16 @@
 </details>
 
 **隐私** · 仅在 x.com 和 twitter.com 运行。使用页面已加载的数据，不额外请求推文，不上传浏览记录。非 X 官方插件。
+
+---
+
+<p align="center"><img src="icons/48.png" width="36" alt=""></p>
+<h3 align="center">和路飞一起，动手玩 AI</h3>
+<p align="center">
+  我是 <a href="https://x.com/0xluffy_eth">路飞</a>。这个插件的起点，就是刷 X 时不想每次都点进详情看浏览量。<br>
+  你也有想用 AI 解决的小麻烦，或者刚做出了好用的工具？来群里聊聊。
+</p>
+<p align="center">
+  <strong><a href="https://x.com/i/chat/group_join/g2130552387853222018/wPrcJFyYJ0">加入 AI 实践交流社群 →</a></strong><br>
+  <sub>在 X 中打开 · 需登录</sub>
+</p>
