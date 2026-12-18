@@ -1,4 +1,4 @@
-![X View Counts · 把浏览量放回 X 首页](docs/hero.png)
+![X View Counts · 把浏览量放回 X 首页](docs/hero-luffy.png)
 
 <p align="center">刷 X 时，喜欢右边就能看到浏览量。鼠标停在数字上，查看完整次数。</p>
 
@@ -35,13 +35,8 @@
 
 ---
 
-<p align="center"><a href="https://x.com/0xluffy_eth"><img src="docs/luffy.png" width="64" height="64" alt="路飞 @0xluffy_eth"></a></p>
-<h3 align="center">和路飞一起，动手玩 AI</h3>
+[![和路飞一起，动手玩 AI · 点击加入 X 上的 AI 实践交流社群](docs/community.png)](https://x.com/i/chat/group_join/g2130552387853222018/wPrcJFyYJ0)
+
 <p align="center">
-  我是 <a href="https://x.com/0xluffy_eth">路飞</a>。这个插件的起点，就是刷 X 时不想每次都点进详情看浏览量。<br>
-  你也有想用 AI 解决的小麻烦，或者刚做出了好用的工具？来群里聊聊。
-</p>
-<p align="center">
-  <strong><a href="https://x.com/i/chat/group_join/g2130552387853222018/wPrcJFyYJ0">加入 AI 实践交流社群 →</a></strong><br>
-  <sub>在 X 中打开 · 需登录</sub>
+  <a href="https://x.com/0xluffy_eth">关注路飞 @0xluffy_eth</a>　·　<a href="https://x.com/i/chat/group_join/g2130552387853222018/wPrcJFyYJ0">加入社群 ↗</a>
 </p>
