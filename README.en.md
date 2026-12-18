@@ -1,6 +1,6 @@
 <p align="center"><a href="README.md">简体中文</a> · <strong>English</strong></p>
 
-![X View Counts — See views right in your feed](docs/hero-en.png)
+![X View Counts — See views right in your feed](docs/hero-en.gif)
 
 <p align="center">See views next to Likes without opening each post. Hover for the exact count.</p>
 
