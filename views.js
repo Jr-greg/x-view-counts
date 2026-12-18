@@ -31,7 +31,7 @@
     pending = true;
     requestAnimationFrame(() => {
       pending = false;
-      document.querySelectorAll('article[data-testid="tweet"]').forEach(render);
+      document.querySelectorAll('article').forEach(render);
     });
   }
 
@@ -97,9 +97,28 @@
     }
   }
 
+  function actionSlot(article) {
+    const like = article.querySelector('[data-testid="like"], [data-testid="unlike"]');
+    const group = like?.closest('[role="group"]');
+    if (group) return Array.from(group.children).find(el => el.contains(like));
+    // New X layout: three separate action cells followed by a tools cluster.
+    // Skip video controls and nested quoted posts, regardless of UI language.
+    for (const row of article.querySelectorAll('[role="group"]')) {
+      if (row.closest('article') !== article || row.children.length < 4) continue;
+      const cells = Array.from(row.children).filter(el => !el.matches(marker));
+      if (cells.length >= 4 && cells.slice(0, 3).every(cell =>
+        cell.querySelectorAll('button,[role="button"]').length === 1
+      ) && cells.slice(3).some(cell => cell.querySelector('button,[role="button"]'))) {
+        return cells[2];
+      }
+    }
+  }
+
   function render(article) {
     const old = article.querySelector(marker);
-    const link = article.querySelector('[data-testid="User-Name"] time, a[href*="/status/"] time')?.closest('a');
+    const link = article.querySelector('[data-testid="User-Name"] time, a[href*="/status/"] time')?.closest('a')
+      ?? Array.from(article.querySelectorAll('a[href*="/status/"]')).find(a =>
+        a.closest('article') === article && /\/status\/\d+\/?$/.test(a.pathname));
     const id = link?.pathname.match(/\/status\/(\d+)\/?$/)?.[1];
     if (!id || location.pathname.endsWith('/status/' + id) ||
         article.querySelector(`a[href$="/status/${id}/analytics"]`)) {
@@ -107,9 +126,7 @@
       return;
     }
     const count = counts.get(id) ?? componentCount(article, id);
-    const like = article.querySelector('[data-testid="like"], [data-testid="unlike"]');
-    const group = like?.closest('[role="group"]');
-    const slot = group && Array.from(group.children).find(el => el.contains(like));
+    const slot = count != null && actionSlot(article);
     if (count == null || !slot) {
       old?.remove();
       return;
