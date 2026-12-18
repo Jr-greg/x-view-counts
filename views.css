@@ -1,0 +1,39 @@
+[data-x-home-views] {
+  display: flex;
+  flex: 1 1 0%;
+  min-width: min-content;
+  align-items: center;
+  box-sizing: border-box;
+  color: #6554ce;
+}
+
+body:is([style*="background-color: rgb(0, 0, 0)"],
+        [style*="background-color: black"],
+        [style*="background-color: #000"],
+        [style*="background-color: #15202b"],
+        [style*="background-color: rgb(21, 32, 43)"]) [data-x-home-views] {
+  color: #ae9dff;
+}
+
+[data-x-home-views] > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-inline-end: 8px;
+  cursor: help;
+  white-space: nowrap;
+}
+
+[data-x-home-views] svg {
+  width: 1.25em;
+  height: 1.25em;
+}
+
+[data-x-home-views] > span > span {
+  font: 500 0.866667em/1.23 TwitterChirp, -apple-system, system-ui, sans-serif;
+}
+
+@media (max-width: 480px) {
+  [data-x-home-views] > span { gap: 2px; }
+  [data-x-home-views] svg { width: 1.1em; }
+}
