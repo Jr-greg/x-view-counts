@@ -1,4 +1,4 @@
-![X View Counts · 把浏览量放回 X 首页](docs/hero-luffy.png)
+![X View Counts · 把浏览量放回 X 首页](docs/hero-luffy.gif)
 
 <p align="center">刷 X 时，喜欢右边就能看到浏览量。鼠标停在数字上，查看完整次数。</p>
 
