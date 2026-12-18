@@ -15,12 +15,19 @@ body:is([style*="background-color: rgb(0, 0, 0)"],
   color: #ae9dff;
 }
 
-[data-x-home-views] > span {
+[data-x-home-views] > button {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  margin: 0;
+  padding: 0;
   display: inline-flex;
   align-items: center;
   gap: 4px;
   margin-inline-end: 8px;
-  cursor: help;
+  cursor: pointer;
   white-space: nowrap;
 }
 
@@ -29,11 +36,34 @@ body:is([style*="background-color: rgb(0, 0, 0)"],
   height: 1.25em;
 }
 
-[data-x-home-views] > span > span {
+[data-x-home-views] > button > span {
   font: 500 0.866667em/1.23 TwitterChirp, -apple-system, system-ui, sans-serif;
 }
 
 @media (max-width: 480px) {
-  [data-x-home-views] > span { gap: 2px; }
+  [data-x-home-views] > button { gap: 2px; }
   [data-x-home-views] svg { width: 1.1em; }
 }
+
+[data-x-home-views] > [popover] {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  border: 0;
+  padding: 5px 9px;
+  border-radius: 8px;
+  background: #10141a;
+  color: white;
+  font: 12px/18px -apple-system, system-ui, sans-serif;
+  white-space: nowrap;
+  box-shadow: 0 3px 12px #0002;
+  cursor: default;
+}
+[data-x-home-views] > [popover] a {
+  margin-left: 8px;
+  padding-left: 8px;
+  border-left: 1px solid #ffffff40;
+  color: #c5baff;
+  text-decoration: none;
+}
+[data-x-home-views] > [popover] a:hover { text-decoration: underline; }

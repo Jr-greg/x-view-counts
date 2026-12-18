@@ -26,10 +26,62 @@
     bars.setAttribute('stroke-width', '2.6');
     bars.setAttribute('stroke-linecap', 'round');
     icon.append(bars);
-    const metric = document.createElement('span');
-    metric.setAttribute('role', 'img');
+    const metric = document.createElement('button');
+    metric.type = 'button';
     metric.append(icon, document.createElement('span'));
-    badge.append(metric);
+    const tip = document.createElement('div');
+    tip.popover = 'auto';
+    metric.popoverTargetElement = tip;
+    const author = document.createElement('a');
+    author.href = 'https://x.com/0xluffy_eth';
+    author.target = '_blank';
+    author.rel = 'noopener noreferrer';
+    author.textContent = '路飞 ↗';
+    author.setAttribute('aria-label', '查看插件作者路飞的 X 主页');
+    tip.append(document.createElement('span'), author);
+    badge.append(metric, tip);
+    let timer, pinned = false;
+    const open = () => tip.matches(':popover-open');
+    function hide() {
+      clearTimeout(timer);
+      if (open()) tip.hidePopover();
+      pinned = false;
+    }
+    function show() {
+      if (!badge.isConnected || open()) return;
+      tip.showPopover();
+      const r = metric.getBoundingClientRect();
+      tip.style.left = `${Math.max(4, Math.min(innerWidth - tip.offsetWidth - 4,
+        r.left + (r.width - tip.offsetWidth) / 2))}px`;
+      tip.style.top = `${r.top > 38 ? r.top - tip.offsetHeight - 6 : r.bottom + 6}px`;
+      document.addEventListener('scroll', hide, {capture:true, once:true});
+      window.addEventListener('resize', hide, {once:true});
+    }
+    tip.addEventListener('beforetoggle', e => {
+      metric.setAttribute('aria-expanded', String(e.newState === 'open'));
+      if (e.newState === 'closed') {
+        pinned = false;
+        document.removeEventListener('scroll', hide, true);
+        window.removeEventListener('resize', hide);
+      }
+    });
+    metric.addEventListener('pointerenter', e => {
+      clearTimeout(timer);
+      if (e.pointerType !== 'touch') timer = setTimeout(show, 550);
+    });
+    tip.onpointerenter = () => clearTimeout(timer);
+    metric.onpointerleave = tip.onpointerleave = () => {
+      clearTimeout(timer);
+      if (!pinned) timer = setTimeout(hide, 180);
+    };
+    badge.onclick = e => e.stopPropagation();
+    metric.onclick = e => {
+      e.preventDefault();
+      clearTimeout(timer);
+      if (pinned) return hide();
+      show();
+      pinned = true;
+    };
     return badge;
   }
   let pending = false;
@@ -165,8 +217,8 @@
     const title = `${number.format(count)} 次浏览`;
     const badge = old ?? createBadge();
     const metric = badge.firstElementChild;
-    if (metric.title !== title) {
-      metric.title = title;
+    if (metric.getAttribute('aria-label') !== title) {
+      badge.lastElementChild.firstElementChild.textContent = title;
       metric.setAttribute('aria-label', title);
       metric.lastElementChild.textContent = count < 10000 ? String(count) : compact.format(count);
     }
