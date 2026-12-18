@@ -11,7 +11,7 @@
 
 ## Install in three steps
 
-![Unzip X-Views.zip, open chrome://extensions/, enable Developer mode and choose Load unpacked](docs/guide-en.png)
+![Unzip X-Views.zip, open chrome://extensions/, enable Developer mode and choose Load unpacked](docs/guide-en-v2.png)
 
 1. [Download X-Views.zip](https://github.com/Jr-greg/x-view-counts/releases/latest/download/X-Views.zip) and unzip it somewhere permanent.
 2. Paste `chrome://extensions/` into Chrome’s address bar. Turn on **Developer mode** in the top right.
@@ -37,6 +37,6 @@ To update, unzip the latest download over the original folder. Click the extensi
 
 ---
 
-[![Build with Luffy · Join the AI community on X](docs/community-en.png)](https://x.com/i/chat/group_join/g2130552387853222018/wPrcJFyYJ0)
+[![Build with Luffy · Join the AI community on X](docs/community-en-v2.png)](https://x.com/i/chat/group_join/g2130552387853222018/wPrcJFyYJ0)
 
 <p align="center"><a href="https://x.com/0xluffy_eth">Follow @0xluffy_eth</a> · <a href="https://x.com/i/chat/group_join/g2130552387853222018/wPrcJFyYJ0">Join the group ↗</a></p>
