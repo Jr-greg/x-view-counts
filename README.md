@@ -35,7 +35,7 @@
 
 ---
 
-<p align="center"><img src="icons/48.png" width="36" alt=""></p>
+<p align="center"><a href="https://x.com/0xluffy_eth"><img src="docs/luffy.png" width="64" height="64" alt="路飞 @0xluffy_eth"></a></p>
 <h3 align="center">和路飞一起，动手玩 AI</h3>
 <p align="center">
   我是 <a href="https://x.com/0xluffy_eth">路飞</a>。这个插件的起点，就是刷 X 时不想每次都点进详情看浏览量。<br>
