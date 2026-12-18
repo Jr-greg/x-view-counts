@@ -14,6 +14,15 @@
   });
   const marker = '[data-x-home-views]';
   const svgNS = 'http://www.w3.org/2000/svg';
+  function darkBackdrop(el) {
+    for (; el; el = el.parentElement) {
+      const color = getComputedStyle(el).backgroundColor;
+      if (!color.startsWith('rgb')) continue;
+      const [r, g, b, alpha = 1] = color.match(/[\d.]+/g).map(Number);
+      if (alpha >= 0.8) return r * .213 + g * .715 + b * .072 < 128;
+    }
+    return matchMedia('(prefers-color-scheme: dark)').matches;
+  }
   function createBadge() {
     const badge = document.createElement('div');
     badge.dataset.xHomeViews = '';
@@ -36,7 +45,8 @@
     author.href = 'https://x.com/0xluffy_eth';
     author.target = '_blank';
     author.rel = 'noopener noreferrer';
-    author.textContent = '路飞 ↗';
+    author.textContent = '作者 路飞 ↗';
+    author.hidden = true;
     author.setAttribute('aria-label', '查看插件作者路飞的 X 主页');
     tip.append(document.createElement('span'), author);
     badge.append(metric, tip);
@@ -49,6 +59,7 @@
     }
     function show() {
       if (!badge.isConnected || open()) return;
+      tip.toggleAttribute('data-dark', darkBackdrop(badge));
       tip.showPopover();
       const r = metric.getBoundingClientRect();
       tip.style.left = `${Math.max(4, Math.min(innerWidth - tip.offsetWidth - 4,
@@ -61,6 +72,8 @@
       metric.setAttribute('aria-expanded', String(e.newState === 'open'));
       if (e.newState === 'closed') {
         pinned = false;
+        author.hidden = true;
+        tip.getAnimations().forEach(animation => animation.cancel());
         document.removeEventListener('scroll', hide, true);
         window.removeEventListener('resize', hide);
       }
@@ -81,6 +94,21 @@
       if (pinned) return hide();
       show();
       pinned = true;
+      const from = tip.getBoundingClientRect();
+      author.hidden = false;
+      const to = Math.max(4, Math.min(from.left, innerWidth - tip.offsetWidth - 4));
+      tip.style.left = `${to}px`;
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const timing = {duration: 280, easing: 'cubic-bezier(.2,.8,.2,1)'};
+        tip.animate([
+          {width: `${from.width}px`, transform: `translateX(${from.left - to}px)`},
+          {width: `${tip.offsetWidth}px`, transform: 'translateX(0)'}
+        ], timing);
+        author.animate([
+          {opacity: 0, transform: 'translateX(-5px)'},
+          {opacity: 1, transform: 'translateX(0)'}
+        ], {...timing, duration: 210, delay: 65, fill: 'backwards'});
+      }
     };
     return badge;
   }
@@ -218,7 +246,7 @@
     const badge = old ?? createBadge();
     const metric = badge.firstElementChild;
     if (metric.getAttribute('aria-label') !== title) {
-      badge.lastElementChild.firstElementChild.textContent = title;
+      badge.lastElementChild.firstElementChild.textContent = number.format(count);
       metric.setAttribute('aria-label', title);
       metric.lastElementChild.textContent = count < 10000 ? String(count) : compact.format(count);
     }
